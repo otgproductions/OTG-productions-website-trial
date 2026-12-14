@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OTG Productions | Fine Art & Studio</title>
+  
+  <!-- Google Fonts for Elegant & Artsy Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand-logo" onclick="switchTab('home')">
+        <span class="brand-init">OTG</span>
+        <span class="brand-text">PRODUCTIONS</span>
+      </a>
+      
+      <nav class="nav-links">
+        <button class="nav-link active" id="nav-home" onclick="switchTab('home')">Home</button>
+        <button class="nav-link" id="nav-portfolio" onclick="switchTab('portfolio')">Portfolio</button>
+        <button class="nav-link" id="nav-shop" onclick="switchTab('shop')">Shop</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-icon cart-btn" onclick="toggleCartDrawer()" aria-label="Shopping Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="content-wrapper">
+
+    <!-- HOME PAGE SECTION -->
+    <section id="page-home" class="page-section active">
+      <div class="hero-header">
+        <div class="hero-badge">Original Fine Art & Creative Studio</div>
+        <h1 class="hero-title">OTG PRODUCTIONS</h1>
+        <p class="hero-subtitle">On The Go </p>
+      </div>
+
+      <!-- Bio Box -->
+      <div class="bio-card">
+        <div class="bio-avatar">
+          <i class="fa-solid fa-palette"></i>
+        </div>
+        <div class="bio-details">
+          <h2>About the Artist</h2>
+          <p>
+            Welcome to OTG Productions. I specialize in large-scale acrylics, expressive textured oil canvases, and surrealist digital design. My work explores the intersection of raw emotional movement and contemporary architectural geometry. Every original canvas is handcrafted in studio, with fine art archival prints and specialized merchandise designed to bring art directly into your living space.
+          </p>
+
+          <div class="bio-stats">
+            <div class="stat-item">
+              <span class="stat-num">50+</span>
+              <span class="stat-label">Original Works</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">100%</span>
+              <span class="stat-label">Archival Quality</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">Worldwide</span>
+              <span class="stat-label">Shipping</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Section Previews -->
+      <div class="home-highlights">
+        <div class="highlight-card" onclick="switchTab('portfolio')">
+          <i class="fa-solid fa-layer-group"></i>
+          <h3>Explore Portfolio</h3>
+          <p>Browse the Pinterest-style gallery pinboard featuring high-res collection studies.</p>
+          <span class="card-link">View Pins <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+        <div class="highlight-card" onclick="switchTab('shop')">
+          <i class="fa-solid fa-store"></i>
+          <h3>Visit Studio Shop</h3>
+          <p>Purchase original canvases, museum-grade archival prints, or apparel & merch.</p>
+          <span class="card-link">Shop Collection <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO PAGE SECTION (Pinterest Masonry Layout) -->
+    <section id="page-portfolio" class="page-section">
+      <div class="section-header">
+        <div>
+          <h2>Artistic Portfolio</h2>
+          <p class="subtitle">A visual stream of original creations, studies, and ongoing concepts.</p>
+        </div>
+
+        <div class="portfolio-controls">
+          <button class="btn btn-outline" id="reorderToggleBtn" onclick="toggleReorderMode()">
+            <i class="fa-solid fa-arrow-down-up-across-line"></i> <span id="reorderBtnText">filter</span>
+          </button>
+          
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-pills" id="portfolioFilterBar">
+        <button class="pill active" onclick="filterPortfolio('all')">All Works</button>
+        <button class="pill" onclick="filterPortfolio('Still Life')">Still Life</button>
+        <button class="pill" onclick="filterPortfolio('Surrealism')">Surrealism</button>
+        <button class="pill" onclick="filterPortfolio('Expressionism')">Expressionism</button>
+        <button class="pill" onclick="filterPortfolio('Fleeting Memories')">Fleeting Memories</button>
+        <button class="pill" onclick="filterPortfolio('Abstract')">Abstract</button>
+        
+      </div>
+
+      <!-- Pinterest-style Masonry Grid -->
+      <div class="pinterest-grid" id="pinterestGrid">
+        <!-- Dynamically Populated via JS -->
+      </div>
+    </section>
+
+    <!-- SHOP PAGE SECTION -->
+    <section id="page-shop" class="page-section">
+      <div class="section-header">
+        <div>
+          <h2>Studio Shop & Merchandise</h2>
+          <p class="subtitle">Acquire original pieces, museum-grade Giclée prints, or studio merch.</p>
+        </div>
+
+        <div class="shop-filters">
+          <button class="pill active" onclick="filterShop('all')">All Products</button>
+          <button class="pill" onclick="filterShop('original')">Original Canvases</button>
+          <button class="pill" onclick="filterShop('print')">Fine Art Prints</button>
+          <button class="pill" onclick="filterShop('merch')">Apparel & Merch</button>
+        </div>
+      </div>
+
+      <!-- Shop Product Cards Container -->
+      <div class="shop-grid" id="shopGrid">
+        <!-- Dynamically Populated via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ARTWORK LIGHTBOX MODAL -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal-content lightbox-content">
+      <button class="modal-close" onclick="closeDetailModal()"><i class="fa-solid fa-xmark"></i></button>
+      <div class="lightbox-grid">
+        <div class="lightbox-image-wrap">
+          <img id="modalImg" src="" alt="Artwork">
+        </div>
+        <div class="lightbox-info">
+          <span class="badge" id="modalCategory">Category</span>
+          <h2 id="modalTitle">Title</h2>
+          <div class="meta-row">
+            <span id="modalMedium"><i class="fa-solid fa-brush"></i> Medium</span> • 
+            <span id="modalDimensions"><i class="fa-solid fa-ruler-combined"></i> Dimensions</span>
+          </div>
+          <p id="modalDescription" class="description-body">Description text here...</p>
+
+          <div class="modal-actions">
+            <button id="modalShopBtn" class="btn btn-primary btn-full">
+              <i class="fa-solid fa-store"></i> View / Buy in Shop
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD ARTWORK MODAL -->
+  <div class="modal-overlay" id="addModal">
+    <div class="modal-content form-content">
+      <button class="modal-close" onclick="closeAddModal()"><i class="fa-solid fa-xmark"></i></button>
+      <h2>Add New Artwork</h2>
+      <p class="subtitle">Publish a new creation to both your portfolio pinboard and shop.</p>
+
+      <form id="addArtworkForm" onsubmit="handleAddArtwork(event)">
+        <div class="form-group">
+          <label>Artwork Title *</label>
+          <input type="text" id="newTitle" required placeholder="e.g. Celestial Drift">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Category *</label>
+            <select id="newCategory" required>
+              <option value="Abstract">Abstract</option>
+              <option value="Surrealism">Surrealism</option>
+              <option value="Expressionism">Expressionism</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Original Price ($) *</label>
+            <input type="number" id="newPrice" step="0.01" required placeholder="850">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Medium</label>
+            <input type="text" id="newMedium" placeholder="e.g. Acrylic & Gold Leaf on Canvas">
+          </div>
+          <div class="form-group">
+            <label>Dimensions</label>
+            <input type="text" id="newDimensions" placeholder='e.g. 36" x 48"'>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Image URL *</label>
+          <input type="url" id="newImgUrl" required placeholder="https://images.unsplash.com/photo-...">
+        </div>
+
+        <div class="form-group">
+          <label>Art Story / Description</label>
+          <textarea id="newDesc" rows="3" placeholder="Describe the inspiration, technique, or mood..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Publish to Portfolio & Shop</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SLIDE-OUT CART DRAWER -->
+  <div class="cart-drawer-overlay" id="cartDrawerOverlay" onclick="toggleCartDrawer()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="cart-close-btn" onclick="toggleCartDrawer()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="cart-items-body" id="cartItemsContainer">
+      <!-- Items dynamically populated -->
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-subtotal">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">$0.00</span>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="checkoutSimulate()">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- External JavaScript -->
+  <script src="script.js" defer></script>
+</body>
+</html>
